@@ -47,11 +47,11 @@ export default async function Home() {
                 <Tick className="slip-tick" />
               </li>
             ))}
+            <li className="slip-total">
+              <span className="slip-name">{t.demoIdeaLabel}</span>
+              <span className="slip-note">{t.demoIdea}</span>
+            </li>
           </ol>
-          <div className="idea">
-            <p className="idea-label">{t.demoIdeaLabel}</p>
-            <p className="idea-text">{t.demoIdea}</p>
-          </div>
         </Letter>
 
         <section className="how" aria-labelledby="how-title">

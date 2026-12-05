@@ -78,13 +78,12 @@ export default async function InvitePage({ params }: Props) {
         <p className="lead">{t.inviteLead}</p>
 
         <p className="progress">
-          {shared > 0 ? (
-            <span className="ticks" aria-hidden="true">
-              {Array.from({ length: Math.min(shared, 6) }, (_, i) => (
-                <Tick key={i} className="tick" style={{ "--i": i } as CSSProperties} />
-              ))}
-            </span>
-          ) : null}
+          <span className="ticks" aria-hidden="true">
+            {Array.from({ length: Math.min(shared, 6) }, (_, i) => (
+              <Tick key={i} className="tick" style={{ "--i": i } as CSSProperties} />
+            ))}
+            <span className="tick-open" />
+          </span>
           <span>{t.alreadyShared(shared)}</span>
         </p>
 
@@ -118,7 +117,7 @@ export default async function InvitePage({ params }: Props) {
             <div className="well">
               {/* A non-breaking hyphen keeps the code on one line; the copied text keeps the plain one. */}
               <span className="well-text">{prompt.replace("-", "\u2011")}</span>
-              <CopyButton text={prompt} label={t.copy} copiedLabel={t.copied} />
+              <CopyButton text={prompt} label={t.copy} copiedLabel={t.copied} selectedLabel={t.selected} />
             </div>
           </li>
         </ol>

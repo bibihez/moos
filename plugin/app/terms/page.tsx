@@ -8,8 +8,8 @@ export default function Terms() {
   return (
     <Frame lang="en">
       <Letter pocket={false} className="prose">
-        <p className="draft">Draft, not yet in force.</p>
         <h1>Terms</h1>
+        <p className="draft">Draft, not yet in force.</p>
         <p>Moos is a free tool for finding group gifts with friends. By using it you agree to these terms.</p>
 
         <h2>Using Moos</h2>

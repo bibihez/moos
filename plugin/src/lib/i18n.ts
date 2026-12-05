@@ -32,6 +32,7 @@ type Dict = {
   joinPrompt: (code: string) => string;
   copy: string;
   copied: string;
+  selected: string;
   inviteFootnote: (organizer: string | null, date: string) => string;
   expiredTitle: string;
   expiredText: string;
@@ -80,6 +81,7 @@ const en: Dict = {
   joinPrompt: (code) => `Join Moos gift ${code}`,
   copy: "Copy",
   copied: "Copied",
+  selected: "Selected: now copy",
   inviteFootnote: (organizer, date) =>
     `Only ${organizer ?? "the organizer"} sees your summary. Everything is deleted on ${date}.`,
   expiredTitle: "This invitation is no longer open",
@@ -132,6 +134,7 @@ const fr: Dict = {
   joinPrompt: (code) => `Rejoindre le cadeau Moos ${code}`,
   copy: "Copier",
   copied: "Copié",
+  selected: "Sélectionné : copie-le",
   inviteFootnote: (organizer, date) =>
     `Seul ${organizer ?? "l'organisateur"} voit ton résumé. Tout est effacé le ${date}.`,
   expiredTitle: "Cette invitation n'est plus ouverte",
@@ -185,6 +188,7 @@ const nl: Dict = {
   joinPrompt: (code) => `Doe mee met Moos-cadeau ${code}`,
   copy: "Kopiëren",
   copied: "Gekopieerd",
+  selected: "Geselecteerd: kopieer nu",
   inviteFootnote: (organizer, date) =>
     `Alleen ${organizer ?? "de organisator"} ziet je samenvatting. Alles wordt gewist op ${date}.`,
   expiredTitle: "Deze uitnodiging is niet meer open",

@@ -8,8 +8,8 @@ export default function Privacy() {
   return (
     <Frame lang="en">
       <Letter pocket={false} className="prose">
-        <p className="draft">Draft, not yet in force.</p>
         <h1>Privacy</h1>
+        <p className="draft">Draft, not yet in force.</p>
         <p>Moos helps friends find a group gift. It keeps as little as it can, for as short a time as it can.</p>
 
         <h2>What Moos keeps</h2>

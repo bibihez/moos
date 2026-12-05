@@ -64,7 +64,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ key:
         <p>{t.organizerHow}</p>
         <div className="well well-dark">
           <span className="well-text">{privateLink}</span>
-          <CopyButton text={privateLink} label={t.copy} copiedLabel={t.copied} />
+          <CopyButton text={privateLink} label={t.copy} copiedLabel={t.copied} selectedLabel={t.selected} />
         </div>
         <p className="warn">{t.keepPrivate}</p>
       </section>
@@ -73,7 +73,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ key:
         <h2>{t.shareAgain}</h2>
         <div className="well well-dark">
           <span className="well-text">{status.inviteLink}</span>
-          <CopyButton text={status.inviteLink} label={t.copy} copiedLabel={t.copied} />
+          <CopyButton text={status.inviteLink} label={t.copy} copiedLabel={t.copied} selectedLabel={t.selected} />
         </div>
       </section>
     </Frame>
