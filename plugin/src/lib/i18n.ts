@@ -223,3 +223,12 @@ export function formatDate(iso: string, lang: Lang): string {
   const locale = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang];
   return new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Brussels" });
 }
+
+/** The date as a postmark sets it: "14 MARS" over "2027". */
+export function postmarkDate(iso: string, lang: Lang): { dayMonth: string; year: string } {
+  const locale = { en: "en-GB", fr: "fr-BE", nl: "nl-BE" }[lang];
+  const d = new Date(iso);
+  const dayMonth = d.toLocaleDateString(locale, { day: "numeric", month: "short", timeZone: "Europe/Brussels" });
+  const year = d.toLocaleDateString(locale, { year: "numeric", timeZone: "Europe/Brussels" });
+  return { dayMonth: dayMonth.replace(/\.$/, "").toLocaleUpperCase(locale), year };
+}

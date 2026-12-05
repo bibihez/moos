@@ -3,11 +3,12 @@ import type { CSSProperties } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Frame, Letter } from "@/components/frame";
 import { Arrow, Tick } from "@/components/icons";
+import { Postmark } from "@/components/postmark";
 import { Stamp } from "@/components/stamp";
 import { directoryLinks, openChatLinks } from "@/lib/apps";
 import { formatInviteCode, parseInviteCode } from "@/lib/codes";
 import { getStore } from "@/lib/get-store";
-import { dict, formatDate } from "@/lib/i18n";
+import { dict, formatDate, postmarkDate } from "@/lib/i18n";
 import { sharedCount } from "@/lib/moos";
 import { requestLang } from "@/lib/request-lang";
 
@@ -58,20 +59,26 @@ export default async function InvitePage({ params }: Props) {
   const prompt = t.joinPrompt(inviteCode);
   const adds = directoryLinks();
   const shared = await sharedCount(getStore(), collection);
-  const when = [collection.occasion, collection.occasionDate ? formatDate(collection.occasionDate, lang) : null].filter(Boolean);
+  const date = collection.occasionDate ? postmarkDate(collection.occasionDate, lang) : null;
+  const postmarkLabel = [
+    collection.occasion,
+    collection.occasionDate ? formatDate(collection.occasionDate, lang) : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   return (
     <Frame lang={lang}>
       <Letter>
-        <div className={when.length ? "letter-head" : "letter-head letter-head-end"}>
-          {when.length ? (
-            <p className="address">
-              {when.map((w) => (
-                <span key={w}>{w}</span>
-              ))}
-            </p>
-          ) : null}
+        <div className="letter-head letter-head-end">
           <Stamp code={inviteCode} />
+          <Postmark
+            top={(collection.occasion ?? collection.friendName).toLocaleUpperCase(lang)}
+            bottom={(collection.occasion ? collection.friendName : "moos").toLocaleUpperCase(lang)}
+            dayMonth={date?.dayMonth ?? null}
+            year={date?.year ?? null}
+            label={postmarkLabel || collection.friendName}
+          />
         </div>
 
         <h1 className="title">{t.inviteTitle(collection.friendName, collection.organizerName)}</h1>

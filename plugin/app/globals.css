@@ -298,6 +298,7 @@ p {
 }
 
 .letter-head {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -405,6 +406,48 @@ p {
   top: 50%;
   border-top: 2px solid var(--ink);
   transform: rotate(-38deg);
+}
+
+/* ------------------------------------------------------------ postmark */
+
+/* The circle sits left of the stamp; the waves run over it to its right edge. */
+.postmark {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -4px;
+  overflow: visible;
+  color: var(--ink);
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+  /* Same tilt as the stamp, so the waves stay between its brand and its code. */
+  transform: rotate(3deg);
+  transform-origin: 56px 56px;
+  pointer-events: none;
+}
+
+.postmark text {
+  fill: currentColor;
+  font-family: var(--font);
+  font-stretch: 75%;
+}
+
+.postmark-arc {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.postmark-day {
+  font-size: 12.5px;
+  font-weight: 760;
+  letter-spacing: 0.5px;
+}
+
+.postmark-year {
+  font-size: 11.5px;
+  font-weight: 650;
+  letter-spacing: 1px;
 }
 
 /* ------------------------------------------------------------ circulation slip */
@@ -748,6 +791,31 @@ p {
 
 /* ------------------------------------------------------------ organizer */
 
+.read {
+  margin-top: 30px;
+}
+
+.read h2 {
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.read .hint {
+  max-width: 52ch;
+}
+
+.read .well {
+  margin-top: 12px;
+}
+
+.read .warn {
+  margin-top: 10px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+
 .masthead {
   margin-bottom: 30px;
 }
@@ -782,10 +850,6 @@ p {
   box-shadow: none;
 }
 
-.panel .warn {
-  margin-top: 12px;
-  font-size: 14.5px;
-}
 
 /* ------------------------------------------------------------ legal pages */
 
@@ -853,6 +917,11 @@ p {
     animation-delay: calc(560ms + var(--i, 0) * 160ms);
   }
 
+  .envelope .postmark {
+    animation: postmark 420ms var(--ease-out) both;
+    animation-delay: 420ms;
+  }
+
   .envelope .slip-total {
     animation: reveal 700ms var(--ease-out) both;
     animation-delay: 1120ms;
@@ -868,6 +937,13 @@ p {
   to {
     transform: translateY(0);
     clip-path: inset(-80px -80px 0 -80px);
+  }
+}
+
+@keyframes postmark {
+  from {
+    opacity: 0;
+    transform: rotate(3deg) scale(1.3);
   }
 }
 

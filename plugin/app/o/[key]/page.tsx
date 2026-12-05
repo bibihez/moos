@@ -57,17 +57,17 @@ export default async function OrganizerPage({ params }: { params: Promise<{ key:
             <span className="slip-name">{t.waiting}</span>
           </li>
         </ol>
-      </Letter>
 
-      <section className="panel">
-        <h2>{t.privateLink}</h2>
-        <p>{t.organizerHow}</p>
-        <div className="well well-dark">
-          <span className="well-text">{privateLink}</span>
-          <CopyButton text={privateLink} label={t.copy} copiedLabel={t.copied} selectedLabel={t.selected} />
-        </div>
-        <p className="warn">{t.keepPrivate}</p>
-      </section>
+        <section className="read" aria-labelledby="read-title">
+          <h2 id="read-title">{t.privateLink}</h2>
+          <p className="hint">{t.organizerHow}</p>
+          <div className="well">
+            <span className="well-text">{privateLink}</span>
+            <CopyButton text={privateLink} label={t.copy} copiedLabel={t.copied} selectedLabel={t.selected} />
+          </div>
+          <p className="warn">{t.keepPrivate}</p>
+        </section>
+      </Letter>
 
       <section className="panel">
         <h2>{t.shareAgain}</h2>

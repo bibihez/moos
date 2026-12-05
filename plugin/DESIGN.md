@@ -41,9 +41,15 @@ Selection is pink on ink. The focus ring is 3px: pink on green, deep pink on pap
 - **Frame** (`src/components/frame.tsx`): wordmark, main, footer links. `wide` is for the home page.
 - **Letter**: the white card. `pocket` (the default) tucks its bottom edge into the green envelope front. The letter needs about 84px of bottom padding so content clears the pocket. Use `pocket={false}` for short notices and legal text.
 - **Stamp**: a 90×110 perforated pink stamp with a framed face, "moos" and the code on two lines. Its size stays a multiple of the 10px perforation step. `void` greys it out and strikes it through for an invitation that is no longer open.
+- **Postmark** (`src/components/postmark.tsx`): a round cancellation on the invitation, set left of the stamp on the paper.
+  - Top arc: the occasion, or the friend's name if no occasion was given. Bottom arc: the friend's name, or "MOOS".
+  - Centre: the date as "14 MARS" over "2027", or two bars if no date was given.
+  - Three wavy lines run across the stamp, between its brand and its code, so the code stays readable. The postmark has the same 3° tilt as the stamp, which keeps the lines parallel to its contents.
+  - The ink is uneven, through an SVG noise mask, and blends with `multiply`.
+  - Long text is squeezed with `textLength`, then cut with an ellipsis: past 17 and 24 characters on the top arc, past 10 and 14 on the bottom. The full occasion and date are in the SVG's `aria-label`.
 - **Slip**: a 2px ink top rule, then rows of name, note and a circled pink tick. Below 420px the note drops under the name.
   - On the home example, the last row is the total, `.slip-total`: "The gift" in the name column and the idea at 19px, on a pink row that overhangs the slip by 12px on each side.
-  - On the organizer page, the rows are names only, ending with a dashed "waiting for the others" row.
+  - On the organizer page, the rows are names only, ending with a dashed "waiting for the others" row. The private link (its well, the instructions and the warning) sits in the same letter below the slip, and only the group invitation link stays on the green.
   - On the invitation, the progress line shows one tick per person who has shared, then a dashed open circle for "you".
 - **Buttons** (`.btn`): 54px tall, radius 10px, label left, drawn arrow right. Variants:
   - `btn-green`: primary on paper.
@@ -60,8 +66,9 @@ Selection is pink on ink. The focus ring is 3px: pink on green, deep pink on pap
 One authored moment, and only when `prefers-reduced-motion` allows it:
 
 1. The letter slides up out of the pocket (1000ms, expo ease-out, from 40px). A bottom clip-path inset tracks the slide, so the part still inside the envelope never shows below it. Only letters with a pocket move.
-2. Each tick is stamped in turn (scale 1.7 and -24°, 160ms stagger).
-3. The gift row unrolls (clip-path reveal).
+2. On the invitation, the postmark lands (scale 1.3 to 1, at 420ms).
+3. Each tick is stamped in turn (scale 1.7 and -24°, 160ms stagger).
+4. The gift row unrolls (clip-path reveal).
 
 Content is visible by default: only decorative ticks start hidden.
 
