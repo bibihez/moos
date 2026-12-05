@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { Frame } from "@/components/frame";
+import { Frame, Letter } from "@/components/frame";
+import { Tick } from "@/components/icons";
 import { parseOrganizerKey } from "@/lib/codes";
-import { getStore } from "@/lib/get-store";
-import { dict } from "@/lib/i18n";
-import { organizerStatus } from "@/lib/moos";
 import { organizerLink } from "@/lib/config";
+import { getStore } from "@/lib/get-store";
+import { dict, formatDate } from "@/lib/i18n";
+import { organizerStatus } from "@/lib/moos";
 import { requestLang } from "@/lib/request-lang";
 
 export const metadata: Metadata = {
@@ -23,34 +25,57 @@ export default async function OrganizerPage({ params }: { params: Promise<{ key:
   if (!key || !status) {
     return (
       <Frame lang={lang}>
-        <h1>{t.expiredTitle}</h1>
-        <p className="lead">{t.notFoundOrganizer}</p>
+        <Letter pocket={false}>
+          <h1 className="title">{t.expiredTitle}</h1>
+          <p className="lead">{t.notFoundOrganizer}</p>
+        </Letter>
       </Frame>
     );
   }
 
+  const { collection, friends } = status;
   const privateLink = organizerLink(key);
+  const when = [collection.occasion, collection.occasionDate ? formatDate(collection.occasionDate, lang) : null].filter(Boolean);
+
   return (
     <Frame lang={lang}>
-      <p className="eyebrow">{t.privateLink}</p>
-      <h1>{t.giftFor(status.collection.friendName)}</h1>
-      <p className="big-number">{status.friendsShared}</p>
-      <p className="lead">{t.sharedSoFar(status.friendsShared)}</p>
-      <section className="card">
-        <p style={{ margin: 0 }}>{t.organizerHow}</p>
-        <div className="code-row">
-          <span className="code">{privateLink}</span>
+      <section className="masthead">
+        <h1 className="display display-sm">{t.giftFor(collection.friendName)}</h1>
+        {when.length ? <p className="lede">{when.join(" · ")}</p> : null}
+      </section>
+
+      <Letter>
+        <h2 className="slip-title">{t.sharedSoFar(friends.length)}</h2>
+        <ol className="slip slip-names">
+          {friends.map((name, i) => (
+            <li key={name} style={{ "--i": i } as CSSProperties}>
+              <span className="slip-name">{name}</span>
+              <Tick className="slip-tick" />
+            </li>
+          ))}
+          <li className="slip-pending">
+            <span className="slip-name">{t.waiting}</span>
+          </li>
+        </ol>
+      </Letter>
+
+      <section className="panel">
+        <h2>{t.privateLink}</h2>
+        <p>{t.organizerHow}</p>
+        <div className="well well-dark">
+          <span className="well-text">{privateLink}</span>
           <CopyButton text={privateLink} label={t.copy} copiedLabel={t.copied} />
         </div>
+        <p className="warn">{t.keepPrivate}</p>
       </section>
-      <section className="card">
+
+      <section className="panel">
         <h2>{t.shareAgain}</h2>
-        <div className="code-row">
-          <span className="code">{status.inviteLink}</span>
+        <div className="well well-dark">
+          <span className="well-text">{status.inviteLink}</span>
           <CopyButton text={status.inviteLink} label={t.copy} copiedLabel={t.copied} />
         </div>
       </section>
-      <p className="note">{t.keepPrivate}</p>
     </Frame>
   );
 }

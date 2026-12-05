@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { Frame } from "@/components/frame";
+import { Frame, Letter } from "@/components/frame";
+import { Arrow, Tick } from "@/components/icons";
+import { Stamp } from "@/components/stamp";
 import { directoryLinks, openChatLinks } from "@/lib/apps";
 import { formatInviteCode, parseInviteCode } from "@/lib/codes";
 import { getStore } from "@/lib/get-store";
 import { dict, formatDate } from "@/lib/i18n";
+import { sharedCount } from "@/lib/moos";
 import { requestLang } from "@/lib/request-lang";
 
 type Props = { params: Promise<{ code: string }> };
@@ -30,59 +34,96 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function InvitePage({ params }: Props) {
   const lang = await requestLang();
   const t = dict[lang];
-  const collection = await load((await params).code);
+  const { code } = await params;
+  const collection = await load(code);
 
   if (!collection) {
+    const parsed = parseInviteCode(code);
     return (
       <Frame lang={lang}>
-        <h1>{t.expiredTitle}</h1>
-        <p className="lead">{t.expiredText}</p>
+        <Letter pocket={false}>
+          {parsed ? (
+            <div className="letter-head letter-head-end">
+              <Stamp code={formatInviteCode(parsed)} void />
+            </div>
+          ) : null}
+          <h1 className="title">{t.expiredTitle}</h1>
+          <p className="lead">{t.expiredText}</p>
+        </Letter>
       </Frame>
     );
   }
 
-  const prompt = t.joinPrompt(formatInviteCode(collection.inviteCode));
+  const inviteCode = formatInviteCode(collection.inviteCode);
+  const prompt = t.joinPrompt(inviteCode);
   const adds = directoryLinks();
+  const shared = await sharedCount(getStore(), collection);
+  const when = [collection.occasion, collection.occasionDate ? formatDate(collection.occasionDate, lang) : null].filter(Boolean);
 
   return (
     <Frame lang={lang}>
-      <p className="eyebrow">{t.invited}</p>
-      <h1>{t.inviteTitle(collection.friendName, collection.organizerName)}</h1>
-      <p className="lead">{t.inviteLead}</p>
-      <section className="card">
-        <ol className="steps">
+      <Letter>
+        <div className={when.length ? "letter-head" : "letter-head letter-head-end"}>
+          {when.length ? (
+            <p className="address">
+              {when.map((w) => (
+                <span key={w}>{w}</span>
+              ))}
+            </p>
+          ) : null}
+          <Stamp code={inviteCode} />
+        </div>
+
+        <h1 className="title">{t.inviteTitle(collection.friendName, collection.organizerName)}</h1>
+        <p className="lead">{t.inviteLead}</p>
+
+        <p className="progress">
+          {shared > 0 ? (
+            <span className="ticks" aria-hidden="true">
+              {Array.from({ length: Math.min(shared, 6) }, (_, i) => (
+                <Tick key={i} className="tick" style={{ "--i": i } as CSSProperties} />
+              ))}
+            </span>
+          ) : null}
+          <span>{t.alreadyShared(shared)}</span>
+        </p>
+
+        <ol className="todo">
           <li>
             <h2>{t.stepAdd}</h2>
             {adds.length ? (
               <div className="actions">
                 {adds.map((l) => (
-                  <a key={l.app} className="button button-quiet" href={l.url}>
-                    {l.app}
+                  <a key={l.app} className="btn btn-quiet" href={l.url}>
+                    <span>{l.app}</span>
+                    <Arrow />
                   </a>
                 ))}
               </div>
             ) : (
-              <p>{t.stepAddHelp}</p>
+              <p className="hint">{t.stepAddHelp}</p>
             )}
           </li>
           <li>
             <h2>{t.stepStart}</h2>
             <div className="actions">
               {openChatLinks(prompt).map((l) => (
-                <a key={l.app} className="button" href={l.url}>
-                  {t.openIn(l.app)}
+                <a key={l.app} className="btn btn-green" href={l.url}>
+                  <span>{t.openIn(l.app)}</span>
+                  <Arrow />
                 </a>
               ))}
             </div>
-            <p className="note">{t.orPaste}</p>
-            <div className="code-row">
-              <span className="code">{prompt}</span>
+            <p className="hint">{t.orPaste}</p>
+            <div className="well">
+              {/* A non-breaking hyphen keeps the code on one line; the copied text keeps the plain one. */}
+              <span className="well-text">{prompt.replace("-", "\u2011")}</span>
               <CopyButton text={prompt} label={t.copy} copiedLabel={t.copied} />
             </div>
           </li>
         </ol>
-      </section>
-      <p className="note">{t.inviteFootnote(collection.organizerName, formatDate(collection.expiresAt, lang))}</p>
+      </Letter>
+      <p className="aside">{t.inviteFootnote(collection.organizerName, formatDate(collection.expiresAt, lang))}</p>
     </Frame>
   );
 }

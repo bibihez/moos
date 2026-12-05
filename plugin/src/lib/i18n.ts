@@ -43,7 +43,17 @@ type Dict = {
   shareAgain: string;
   keepPrivate: string;
   notFoundOrganizer: string;
+  demoLabel: string;
+  demoGift: string;
+  demoRows: [Row, Row, Row];
+  demoIdeaLabel: string;
+  demoIdea: string;
+  howTitle: string;
+  alreadyShared: (n: number) => string;
+  waiting: string;
 };
+
+type Row = { name: string; note: string };
 
 const en: Dict = {
   tagline: "The gift that shows you really know them.",
@@ -82,6 +92,18 @@ const en: Dict = {
   shareAgain: "Invitation link for the group",
   keepPrivate: "Keep this link to yourself: anyone who has it can read the answers.",
   notFoundOrganizer: "This private link doesn't match an open gift. It may be mistyped, or the gift has expired.",
+  demoLabel: "Example",
+  demoGift: "Sarah's 30th",
+  demoRows: [
+    { name: "Ibra", note: "Took a pottery class in October. Hasn't stopped talking about it." },
+    { name: "Lina", note: "Watches throwing videos at 1am, but has no room for a wheel." },
+    { name: "Tom", note: "Whatever you do, no more mugs." },
+  ],
+  demoIdeaLabel: "The gift",
+  demoIdea: "A wheel-throwing workshop for two, at a studio near her.",
+  howTitle: "How it works",
+  alreadyShared: (n) => (n === 0 ? "Nobody has shared yet. You can go first." : n === 1 ? "1 person has shared. Your turn." : `${n} people have shared. Your turn.`),
+  waiting: "Waiting for the others",
 };
 
 const fr: Dict = {
@@ -123,6 +145,19 @@ const fr: Dict = {
   shareAgain: "Lien d'invitation pour le groupe",
   keepPrivate: "Garde ce lien pour toi : toute personne qui l'a peut lire les réponses.",
   notFoundOrganizer: "Ce lien privé ne correspond à aucun cadeau ouvert. Il est peut-être mal copié, ou le cadeau a expiré.",
+  demoLabel: "Exemple",
+  demoGift: "Les 30 ans de Sarah",
+  demoRows: [
+    { name: "Ibra", note: "A pris un cours de poterie en octobre. N'arrête pas d'en parler." },
+    { name: "Lina", note: "Regarde des vidéos de tournage à 1 h du matin, mais n'a pas la place pour un tour." },
+    { name: "Tom", note: "Surtout, plus de tasses." },
+  ],
+  demoIdeaLabel: "Le cadeau",
+  demoIdea: "Un atelier de tournage pour deux, dans un studio près de chez elle.",
+  howTitle: "Comment ça marche",
+  alreadyShared: (n) =>
+    n === 0 ? "Personne n'a encore répondu. Tu peux commencer." : n === 1 ? "1 personne a déjà répondu. À toi." : `${n} personnes ont déjà répondu. À toi.`,
+  waiting: "En attente des autres",
 };
 
 const nl: Dict = {
@@ -163,6 +198,19 @@ const nl: Dict = {
   shareAgain: "Uitnodigingslink voor de groep",
   keepPrivate: "Hou deze link voor jezelf: iedereen die hem heeft, kan de antwoorden lezen.",
   notFoundOrganizer: "Deze privélink hoort bij geen open cadeau. Misschien is hij verkeerd gekopieerd, of het cadeau is verlopen.",
+  demoLabel: "Voorbeeld",
+  demoGift: "Sarah wordt 30",
+  demoRows: [
+    { name: "Ibra", note: "Volgde in oktober een pottenbakcursus. Praat over niets anders." },
+    { name: "Lina", note: "Kijkt om 1 uur 's nachts draaivideo's, maar heeft geen plek voor een draaischijf." },
+    { name: "Tom", note: "Alsjeblieft geen mokken meer." },
+  ],
+  demoIdeaLabel: "Het cadeau",
+  demoIdea: "Een draaiworkshop voor twee, in een atelier bij haar in de buurt.",
+  howTitle: "Zo werkt het",
+  alreadyShared: (n) =>
+    n === 0 ? "Nog niemand heeft geantwoord. Jij mag beginnen." : n === 1 ? "1 persoon heeft al geantwoord. Nu jij." : `${n} mensen hebben al geantwoord. Nu jij.`,
+  waiting: "Wachten op de anderen",
 };
 
 export const dict: Record<Lang, Dict> = { en, fr, nl };

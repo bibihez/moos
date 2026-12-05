@@ -1,20 +1,26 @@
 "use client";
 
 import { useState } from "react";
+import { CopyIcon, Tick } from "./icons";
 
 export function CopyButton({ text, label, copiedLabel }: { text: string; label: string; copiedLabel: string }) {
   const [copied, setCopied] = useState(false);
   return (
     <button
       type="button"
-      className="button button-quiet"
+      className={copied ? "copy is-copied" : "copy"}
       onClick={async () => {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 1800);
+        try {
+          await navigator.clipboard.writeText(text);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1800);
+        } catch {
+          // Clipboard refused (old browser, in-app webview): the text stays selectable in the well.
+        }
       }}
     >
-      {copied ? copiedLabel : label}
+      {copied ? <Tick /> : <CopyIcon />}
+      <span aria-live="polite">{copied ? copiedLabel : label}</span>
     </button>
   );
 }

@@ -29,7 +29,8 @@ export function hashOrganizerKey(key: string): string {
 /** Accepts a full invitation link, "K7F2-M9QX", "k7f2 m9qx" or a sentence containing the code. */
 export function parseInviteCode(input: string): string | null {
   const fromLink = input.match(/\/j\/([A-Za-z0-9-]+)/);
-  const text = (fromLink ? fromLink[1] : input).toUpperCase();
+  // Typographic dashes (non-breaking hyphen, en dash...) count as the plain hyphen.
+  const text = (fromLink ? fromLink[1] : input).toUpperCase().replace(/[\u2010-\u2015\u2212]/g, "-");
   // Overlapping search, so "join gift K7F2-M9QX" still finds the code after "GIFT K7F2" fails.
   for (const match of text.matchAll(/(?=\b([A-Z0-9]{4})[\s-]?([A-Z0-9]{4})\b)/g)) {
     const code = match[1] + match[2];

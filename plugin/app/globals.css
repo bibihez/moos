@@ -1,107 +1,715 @@
+/*
+ * Moos: the envelope that goes round.
+ * A deep green envelope, a white letter pulled out of it, a pink stamp carrying the code,
+ * and a circulation slip where each friend is ticked off.
+ */
+
 :root {
-  --paper: #fbf7f1;
-  --card: #ffffff;
-  --ink: #2a211b;
-  --ink-soft: #6f6258;
-  --line: #e9e1d6;
-  --accent: #b9572a;
-  --accent-soft: #f6e7dc;
-  --serif: "Iowan Old Style", "Charter", "Palatino Linotype", Palatino, Georgia, serif;
-  --sans: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  color-scheme: light;
+  --green: oklch(0.39 0.085 163);
+  --green-deep: oklch(0.33 0.075 164);
+  --green-hi: oklch(0.47 0.09 162);
+  --on-green: oklch(0.975 0.012 150);
+  --on-green-soft: oklch(0.86 0.045 158);
+  --paper: oklch(0.988 0.004 150);
+  --paper-2: oklch(0.955 0.012 155);
+  --rule: oklch(0.89 0.02 158);
+  --ink: oklch(0.25 0.035 163);
+  --ink-soft: oklch(0.46 0.03 163);
+  --pink: oklch(0.78 0.15 4);
+  --pink-hover: oklch(0.83 0.12 4);
+  --pink-deep: oklch(0.52 0.17 4);
+  --font: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --mono: var(--font-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --focus: var(--pink);
+  color-scheme: dark;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--green-hi) var(--green-deep);
 }
 
 body {
+  position: relative;
   margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font: 17px/1.55 var(--sans);
+  background: var(--green);
+  color: var(--on-green);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.5;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* The envelope flap, folded over the top of every page. */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(150px, 26vw, 300px);
+  background: var(--green-deep);
+  clip-path: polygon(0 0, 100% 0, 100% 18%, 50% 100%, 0 18%);
+  pointer-events: none;
+}
+
+::selection {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 a {
   color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1.5px;
 }
 
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------ frame */
+
 .frame {
+  position: relative;
+  width: min(100% - 32px, 600px);
   min-height: 100dvh;
-  max-width: 600px;
   margin: 0 auto;
-  padding: 28px 24px 32px;
+  padding: 16px 0 28px;
   display: flex;
   flex-direction: column;
 }
 
-.frame main {
-  flex: 1;
-  padding: 40px 0 48px;
+.frame-wide {
+  width: min(100% - 32px, 760px);
 }
 
-.frame footer {
+.top {
   display: flex;
-  gap: 10px;
-  justify-content: center;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.frame footer a {
-  text-decoration: none;
-}
-
-.frame footer a:hover {
-  text-decoration: underline;
+  align-items: center;
+  min-height: 48px;
 }
 
 .wordmark {
-  font: 600 26px/1 var(--serif);
-  letter-spacing: -0.02em;
+  font-size: 30px;
+  font-weight: 800;
+  font-stretch: 90%;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--on-green);
   text-decoration: none;
-  color: var(--accent);
 }
 
-.eyebrow {
-  margin: 0 0 12px;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
+.frame main {
+  flex: 1;
+  padding: 32px 0 56px;
 }
 
-h1 {
-  margin: 0 0 16px;
-  font: 500 clamp(32px, 7vw, 44px) / 1.12 var(--serif);
-  letter-spacing: -0.02em;
+.bottom {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  font-size: 14px;
+}
+
+.bottom a {
+  color: var(--on-green-soft);
+  text-decoration: none;
+}
+
+.bottom a:hover {
+  color: var(--on-green);
+  text-decoration: underline;
+}
+
+/* ------------------------------------------------------------ type on green */
+
+.display {
+  margin-bottom: 18px;
+  font-size: clamp(44px, 12vw, 92px);
+  font-weight: 760;
+  font-stretch: 86%;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-h2 {
-  margin: 0 0 6px;
-  font: 600 17px/1.35 var(--sans);
+.display-sm {
+  font-size: clamp(38px, 9.5vw, 64px);
+  margin-bottom: 10px;
 }
 
-.lead {
-  margin: 0 0 32px;
+.lede {
+  max-width: 36ch;
   font-size: 19px;
+  line-height: 1.45;
+  color: var(--on-green-soft);
+  text-wrap: pretty;
+}
+
+.hero-copy .lede {
+  margin-bottom: 26px;
+}
+
+.soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 650;
+}
+
+.soon::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--pink);
+  box-shadow: 0 0 0 5px oklch(0.78 0.15 4 / 0.22);
+}
+
+/* ------------------------------------------------------------ buttons */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.btn {
+  flex: 1 1 210px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 16px 0 20px;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.btn svg {
+  flex: none;
+  transition: transform 260ms var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-green {
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.btn-green:hover {
+  background: var(--green-deep);
+}
+
+.btn-pink {
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.btn-pink:hover {
+  background: var(--pink-hover);
+}
+
+.btn-quiet {
+  border-color: var(--rule);
+  color: var(--ink);
+}
+
+.btn-quiet:hover {
+  border-color: var(--ink);
+}
+
+/* ------------------------------------------------------------ the letter in its envelope */
+
+.envelope {
+  position: relative;
+  isolation: isolate;
+  margin-bottom: 18px;
+}
+
+.envelope-open {
+  margin-bottom: 0;
+}
+
+.letter {
+  --focus: var(--pink-deep);
+  position: relative;
+  z-index: 0;
+  padding: 22px 22px 84px;
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow:
+    0 1px 1px oklch(0.2 0.05 163 / 0.18),
+    0 24px 48px -24px oklch(0.16 0.05 163 / 0.7);
+}
+
+.envelope-open .letter {
+  padding-bottom: 26px;
+}
+
+/* The front of the envelope: the letter's bottom edge stays tucked inside it. */
+.pocket {
+  position: absolute;
+  z-index: 1;
+  left: -10px;
+  right: -10px;
+  bottom: -18px;
+  height: 96px;
+  filter: drop-shadow(0 -2px 5px oklch(0.16 0.05 163 / 0.3));
+  pointer-events: none;
+}
+
+.pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 8px 8px;
+  background: var(--green-deep);
+  clip-path: polygon(0 0, 50% 46%, 100% 0, 100% 100%, 0 100%);
+}
+
+.letter-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.letter-head-end {
+  justify-content: flex-end;
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 550;
+  color: var(--ink-soft);
+}
+
+.address-title {
+  font-size: 21px;
+  font-weight: 720;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.tag {
+  margin-top: 8px;
+  padding: 2px 7px 1px;
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pink-deep);
+}
+
+/* ------------------------------------------------------------ stamp */
+
+.stamp {
+  --step: 10px;
+  --hole: 3.1px;
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 110px;
+  margin: -2px 0 0;
+  background: radial-gradient(circle, transparent var(--hole), var(--pink) calc(var(--hole) + 0.6px)) calc(var(--step) / -2)
+    calc(var(--step) / -2) / var(--step) var(--step);
+  transform: rotate(3deg);
+  filter: drop-shadow(0 2px 2px oklch(0.16 0.05 163 / 0.2));
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: var(--pink);
+}
+
+.stamp-face {
+  position: relative;
+  width: calc(100% - 20px);
+  height: calc(100% - 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 7px 7px;
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+}
+
+.stamp-brand {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stamp-code {
+  font-family: var(--mono);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.stamp-void {
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.stamp-void .stamp-face::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  right: -8px;
+  top: 50%;
+  border-top: 2px solid var(--ink);
+  transform: rotate(-38deg);
+}
+
+/* ------------------------------------------------------------ circulation slip */
+
+.slip {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.slip li {
+  display: grid;
+  grid-template-columns: 4.2em 1fr 30px;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.slip-name {
+  font-weight: 700;
+}
+
+@media (max-width: 419px) {
+  .slip li {
+    grid-template-columns: minmax(0, 1fr) 30px;
+    row-gap: 2px;
+  }
+
+  .slip-note {
+    grid-row: 2;
+  }
+
+  .slip-tick {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.slip-note {
+  font-size: 15.5px;
+  line-height: 1.45;
   color: var(--ink-soft);
   text-wrap: pretty;
 }
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 24px;
-  margin-bottom: 16px;
+.slip-tick,
+.tick {
+  width: 30px;
+  height: 30px;
+  padding: 4px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: var(--pink-deep);
+  background: var(--paper);
+  transform: rotate(-8deg);
+}
+
+.slip-title {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 720;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.slip-names li {
+  grid-template-columns: 1fr 30px;
+  align-items: center;
+  font-size: 18px;
+}
+
+.slip-pending {
+  border-bottom-style: dashed !important;
+}
+
+.slip-pending .slip-name {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.idea {
+  margin-top: 18px;
+  padding: 14px 16px 16px;
+  border-radius: 6px;
+  background: var(--pink);
+  color: var(--ink);
+}
+
+.idea-label {
+  margin-bottom: 4px;
+  font-size: 12.5px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.idea-text {
+  font-size: 21px;
+  font-weight: 680;
+  line-height: 1.22;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------ invitation */
+
+.title {
+  margin-bottom: 12px;
+  font-size: clamp(31px, 8.4vw, 46px);
+  font-weight: 730;
+  font-stretch: 88%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 60ch;
+  margin-bottom: 20px;
+  font-size: 17.5px;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule);
+  font-size: 15.5px;
+  font-weight: 620;
+}
+
+.ticks {
+  display: flex;
+  flex: none;
+}
+
+.ticks .tick {
+  width: 28px;
+  height: 28px;
+}
+
+.ticks .tick + .tick {
+  margin-left: -7px;
+}
+
+.todo {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: todo;
+}
+
+.todo > li {
+  counter-increment: todo;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 22px 0 4px;
+}
+
+.todo > li > h2 {
+  grid-column: 2;
+  align-self: center;
+}
+
+.todo > li > :not(h2) {
+  grid-column: 1 / -1;
+}
+
+.todo > li::before {
+  content: counter(todo);
+  grid-row: 1;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.todo h2 {
+  font-size: 18.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.todo .actions {
+  margin-top: 12px;
+}
+
+.hint {
+  margin-top: 6px;
+  font-size: 15.5px;
+  color: var(--ink-soft);
+}
+
+.todo .actions + .hint {
+  margin-top: 16px;
+}
+
+.well {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--paper-2);
+}
+
+.well-text {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 4px 0;
+  font-family: var(--mono);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  user-select: all;
+}
+
+.copy {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow:
+    0 1px 2px oklch(0.16 0.05 163 / 0.12),
+    inset 0 0 0 1px var(--rule);
+  transition: box-shadow 160ms ease;
+}
+
+.copy svg {
+  width: 18px;
+  height: 18px;
+}
+
+.copy:hover {
+  box-shadow:
+    0 1px 2px oklch(0.16 0.05 163 / 0.12),
+    inset 0 0 0 1px var(--ink);
+}
+
+.copy.is-copied {
+  color: var(--pink-deep);
+}
+
+.aside {
+  margin: 26px auto 0;
+  max-width: 44ch;
+  font-size: 14.5px;
+  text-align: center;
+  color: var(--on-green-soft);
+  text-wrap: balance;
+}
+
+/* ------------------------------------------------------------ home */
+
+.hero-copy {
+  margin-bottom: 44px;
+}
+
+.home-body .how {
+  margin-top: 56px;
+}
+
+.hero-copy .btn {
+  flex-basis: 260px;
+}
+
+.how h2 {
+  margin-bottom: 10px;
+  font-size: 28px;
+  font-weight: 730;
+  font-stretch: 90%;
+  letter-spacing: -0.025em;
 }
 
 .steps {
@@ -111,140 +719,226 @@ h2 {
   counter-reset: step;
 }
 
-.steps > li {
+.steps li {
   counter-increment: step;
-  position: relative;
-  padding-left: 44px;
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 10px;
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--green-hi);
+  font-size: 18px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 
-.steps > li + li {
-  margin-top: 24px;
-}
-
-.steps > li::before {
+.steps li::before {
   content: counter(step);
-  position: absolute;
-  left: 0;
-  top: -2px;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font: 600 14px/28px var(--sans);
-  text-align: center;
+  font-size: 40px;
+  font-weight: 760;
+  font-stretch: 82%;
+  line-height: 0.8;
+  color: var(--pink);
 }
 
-.steps p {
-  margin: 0;
-  color: var(--ink-soft);
+/* ------------------------------------------------------------ organizer */
+
+.masthead {
+  margin-bottom: 30px;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+.panel {
+  margin-top: 32px;
+  padding-top: 22px;
+  border-top: 1px solid var(--green-hi);
+}
+
+.panel h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+  font-weight: 720;
+  letter-spacing: -0.015em;
+}
+
+.panel p {
+  max-width: 52ch;
+  color: var(--on-green-soft);
+}
+
+.well-dark {
   margin-top: 14px;
+  border-color: var(--green-hi);
+  background: var(--green-deep);
+  color: var(--on-green);
 }
 
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 46px;
-  padding: 0 20px;
-  border-radius: 999px;
-  border: 1px solid var(--ink);
-  background: var(--ink);
-  color: var(--paper);
-  font: 600 15px/1 var(--sans);
-  text-decoration: none;
-  cursor: pointer;
-  transition: transform 120ms ease, opacity 120ms ease;
+.well-dark .copy {
+  background: var(--on-green);
+  box-shadow: none;
 }
 
-.button:active {
-  transform: scale(0.98);
-}
-
-.button-quiet {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line);
-}
-
-.code-row {
-  display: flex;
-  gap: 10px;
-  align-items: center;
+.panel .warn {
   margin-top: 12px;
+  font-size: 14.5px;
 }
 
-.code {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  font: 15px/1.4 ui-monospace, "SF Mono", Menlo, monospace;
-  overflow-wrap: anywhere;
+/* ------------------------------------------------------------ legal pages */
+
+.prose {
+  font-size: 16.5px;
 }
 
-.note {
-  margin: 24px 0 0;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.big-number {
-  font: 500 56px/1 var(--serif);
-  color: var(--accent);
-  margin: 8px 0 4px;
+.prose h1 {
+  margin-bottom: 18px;
+  font-size: clamp(34px, 8vw, 46px);
+  font-weight: 730;
+  font-stretch: 88%;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 .prose h2 {
-  margin-top: 28px;
+  margin: 30px 0 6px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .prose p,
 .prose li {
+  max-width: 66ch;
   color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.prose p + p {
+  margin-top: 10px;
+}
+
+.prose ul {
+  margin: 8px 0 10px;
+  padding-left: 20px;
+}
+
+.prose li + li {
+  margin-top: 6px;
 }
 
 .draft {
-  padding: 12px 16px;
-  border-radius: 12px;
-  background: var(--accent-soft);
-  font-size: 14px;
+  display: inline-block;
+  margin-bottom: 20px;
+  padding: 3px 9px 2px;
+  border: 1.5px solid var(--pink-deep);
+  border-radius: 4px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--pink-deep) !important;
 }
+
+/* ------------------------------------------------------------ motion: the letter slides out, then gets ticked */
 
 @media (prefers-reduced-motion: no-preference) {
-  main > * {
-    animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  .envelope .letter {
+    animation: slide-out 1000ms var(--ease-out) both;
   }
-  main > *:nth-child(2) {
-    animation-delay: 40ms;
+
+  .envelope .slip-tick,
+  .envelope .tick {
+    animation: stamp 520ms var(--ease-out) both;
+    animation-delay: calc(560ms + var(--i, 0) * 160ms);
   }
-  main > *:nth-child(3) {
-    animation-delay: 80ms;
-  }
-  main > *:nth-child(n + 4) {
-    animation-delay: 120ms;
+
+  .envelope .idea {
+    animation: reveal 700ms var(--ease-out) both;
+    animation-delay: 1120ms;
   }
 }
 
-@keyframes rise {
+@keyframes slide-out {
+  from {
+    transform: translateY(40px);
+  }
+}
+
+@keyframes stamp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: scale(1.7) rotate(-24deg);
   }
 }
 
-.actions .button {
-  flex: 1 1 200px;
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100% 0 round 6px);
+    transform: translateY(6px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 6px);
+  }
 }
 
-.steps .note {
-  margin-top: 20px;
+/* ------------------------------------------------------------ wider screens */
+
+@media (min-width: 400px) {
+  .todo > li > :not(h2) {
+    grid-column: 2;
+  }
+}
+
+@media (min-width: 760px) {
+  .frame {
+    padding-top: 28px;
+  }
+
+  .frame main {
+    padding-top: 48px;
+  }
+
+  .letter {
+    padding: 34px 36px 92px;
+  }
+
+  .envelope-open .letter {
+    padding-bottom: 36px;
+  }
+
+
+}
+
+@media (min-width: 960px) {
+  .frame-wide {
+    width: min(100% - 80px, 1080px);
+  }
+
+  .frame-wide .display {
+    margin-bottom: 40px;
+    font-size: 96px;
+  }
+
+  .home-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 520px;
+    grid-template-areas:
+      "copy letter"
+      "how letter";
+    grid-template-rows: auto 1fr;
+    column-gap: 88px;
+    align-items: start;
+  }
+
+  .hero-copy {
+    grid-area: copy;
+    margin: 0;
+  }
+
+  .demo {
+    grid-area: letter;
+  }
+
+  .home-body .how {
+    grid-area: how;
+    margin-top: 64px;
+  }
 }

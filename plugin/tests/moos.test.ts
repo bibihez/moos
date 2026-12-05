@@ -16,6 +16,8 @@ describe("codes", () => {
   it("finds the code in links, spaced forms and sentences", () => {
     expect(parseInviteCode("K7F2-M9QX")).toBe("K7F2M9QX");
     expect(parseInviteCode("k7f2 m9qx")).toBe("K7F2M9QX");
+    expect(parseInviteCode("Join Moos gift K7F2\u2011M9QX")).toBe("K7F2M9QX");
+    expect(parseInviteCode("K7F2\u2013M9QX")).toBe("K7F2M9QX");
     expect(parseInviteCode("https://moos.example/j/K7F2M9QX")).toBe("K7F2M9QX");
     expect(parseInviteCode("Join Moos gift K7F2-M9QX please")).toBe("K7F2M9QX");
     expect(parseInviteCode("I have seen the link")).toBeNull();
@@ -94,6 +96,7 @@ describe("the gift flow", () => {
     const key = started.organizerLink.split("/o/")[1];
     const status = await organizerStatus(store, key);
     expect(status?.friendsShared).toBe(1);
+    expect(status?.friends).toEqual(["Lina"]);
   });
 
   it("explains a wrong code or link instead of failing silently", async () => {

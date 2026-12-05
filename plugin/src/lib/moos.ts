@@ -218,14 +218,30 @@ export async function readAnswers(store: Store, privateLink: string): Promise<Re
   };
 }
 
-/** For the organizer's web page: a count, never the notes themselves. */
+/** For the organizer's web page: who has shared, never what they said. */
 export async function organizerStatus(store: Store, key: string) {
   const collection = await store.findByOrganizerKeyHash(hashOrganizerKey(key));
   if (!collection) return null;
   const notes = await store.listNotes(collection.id);
+  const seen = new Set<string>();
+  const friends: string[] = [];
+  for (const n of notes) {
+    const id = n.authorName.toLowerCase();
+    if (!n.isOrganizer && !seen.has(id)) {
+      seen.add(id);
+      friends.push(n.authorName);
+    }
+  }
   return {
     collection,
     inviteLink: inviteLink(collection.inviteCode),
-    friendsShared: new Set(notes.filter((n) => !n.isOrganizer).map((n) => n.authorName.toLowerCase())).size,
+    friends,
+    friendsShared: friends.length,
   };
+}
+
+/** For the invitation page: how many people have shared so far, organizer included. */
+export async function sharedCount(store: Store, collection: Collection): Promise<number> {
+  const notes = await store.listNotes(collection.id);
+  return new Set(notes.map((n) => n.authorName.toLowerCase())).size;
 }

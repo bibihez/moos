@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Frame } from "@/components/frame";
+import { Frame, Letter } from "@/components/frame";
 
 export const metadata: Metadata = { title: "Privacy · Moos" };
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy · Moos" };
 export default function Privacy() {
   return (
     <Frame lang="en">
-      <article className="prose">
+      <Letter pocket={false} className="prose">
         <p className="draft">Draft, not yet in force.</p>
         <h1>Privacy</h1>
         <p>Moos helps friends find a group gift. It keeps as little as it can, for as short a time as it can.</p>
@@ -45,7 +45,7 @@ export default function Privacy() {
 
         <h2>Who runs Moos</h2>
         <p>[Operator name and address], [contact email].</p>
-      </article>
+      </Letter>
     </Frame>
   );
 }
